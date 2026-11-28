@@ -6,11 +6,9 @@ import javax.sql.DataSource;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.core.env.Environment;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
@@ -19,32 +17,28 @@ import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 @Profile("junit")
 @EnableJpaRepositories(basePackages = "org.ifolks.demo.persistence.interfaces")
 public class JUnitPersistenceConfig {
-	
-	@Autowired
-	private Environment env;
 
 	@Bean
-    public DataSource dataSource() {
-		HikariConfig config = new HikariConfig();	    
-	    config.setJdbcUrl("jdbc:hsqldb:mem:demo");
-	    config.setUsername("sa");
-	    config.setPassword("");
-	    config.setDriverClassName("org.hsqldb.jdbcDriver");
+	public DataSource dataSource() {
+		HikariConfig config = new HikariConfig();
+		config.setJdbcUrl("jdbc:hsqldb:mem:demo");
+		config.setUsername("sa");
+		config.setPassword("");
+		config.setDriverClassName("org.hsqldb.jdbcDriver");
 		return new HikariDataSource(config);
-    }
-	
+	}
+
 	@Bean
-    public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
-        LocalContainerEntityManagerFactoryBean result = new LocalContainerEntityManagerFactoryBean();
-        result.setDataSource(dataSource());
-        result.setPackagesToScan("org.ifolks.demo.model");
-        result.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+	public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
+		LocalContainerEntityManagerFactoryBean result = new LocalContainerEntityManagerFactoryBean();
+		result.setDataSource(dataSource());
+		result.setPackagesToScan("org.ifolks.demo.model");
+		result.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
 
-        Properties hibernateProperties = new Properties();
-		hibernateProperties.setProperty("hibernate.show_sql", env.getProperty("hibernate.showSql"));
+		Properties hibernateProperties = new Properties();
 		hibernateProperties.setProperty("hibernate.hbm2ddl.auto", "create-drop");
-        result.setJpaProperties(hibernateProperties);
+		result.setJpaProperties(hibernateProperties);
 
-        return result;
-    }
+		return result;
+	}
 }

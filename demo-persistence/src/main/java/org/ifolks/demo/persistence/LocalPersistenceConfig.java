@@ -1,7 +1,5 @@
 package org.ifolks.demo.persistence;
 
-import java.util.Properties;
-
 import javax.sql.DataSource;
 
 import com.zaxxer.hikari.HikariConfig;
@@ -19,37 +17,31 @@ import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 @Profile("local")
 @EnableJpaRepositories(basePackages = "org.ifolks.demo.persistence.interfaces")
 public class LocalPersistenceConfig {
-	
+
 	@Autowired
 	private Environment env;
 
 	@Bean
-    public DataSource dataSource() {
+	public DataSource dataSource() {
 		HikariConfig config = new HikariConfig();
-	    config.setJdbcUrl(env.getRequiredProperty("db.url"));
-	    config.setUsername(env.getRequiredProperty("db.userName"));
-	    config.setPassword(env.getRequiredProperty("db.password"));
-	    config.setDriverClassName(env.getRequiredProperty("db.driverClassName"));
-	    config.setMaximumPoolSize(Integer.valueOf(env.getRequiredProperty("db.maximumPoolSize")));
-	    config.setMinimumIdle(Integer.valueOf(env.getRequiredProperty("db.minimumIdle")));
-	    config.setIdleTimeout(Integer.valueOf(env.getRequiredProperty("db.idleTimeout")));
-	    config.setConnectionTimeout(Integer.valueOf(env.getRequiredProperty("db.connectionTimeout")));
-		
+		config.setJdbcUrl(env.getRequiredProperty("db.url"));
+		config.setUsername(env.getRequiredProperty("db.userName"));
+		config.setPassword(env.getRequiredProperty("db.password"));
+		config.setDriverClassName(env.getRequiredProperty("db.driverClassName"));
+		config.setMaximumPoolSize(Integer.valueOf(env.getRequiredProperty("db.maximumPoolSize")));
+		config.setMinimumIdle(Integer.valueOf(env.getRequiredProperty("db.minimumIdle")));
+		config.setIdleTimeout(Integer.valueOf(env.getRequiredProperty("db.idleTimeout")));
+		config.setConnectionTimeout(Integer.valueOf(env.getRequiredProperty("db.connectionTimeout")));
+
 		return new HikariDataSource(config);
-     }
+	}
 
 	@Bean
-    public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
-        LocalContainerEntityManagerFactoryBean result = new LocalContainerEntityManagerFactoryBean();
-        result.setDataSource(dataSource());
-        result.setPackagesToScan("org.ifolks.demo.model");
-        result.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
-
-        Properties hibernateProperties = new Properties();
-		hibernateProperties.setProperty("hibernate.show_sql", env.getProperty("hibernate.showSql"));
-		hibernateProperties.setProperty("hibernate.dialect", env.getRequiredProperty("hibernate.dialect"));
-		result.setJpaProperties(hibernateProperties);
-
-        return result;
-    }
+	public LocalContainerEntityManagerFactoryBean entityManagerFactory() {
+		LocalContainerEntityManagerFactoryBean result = new LocalContainerEntityManagerFactoryBean();
+		result.setDataSource(dataSource());
+		result.setPackagesToScan("org.ifolks.demo.model");
+		result.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
+		return result;
+	}
 }
