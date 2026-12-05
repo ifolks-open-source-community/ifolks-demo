@@ -1,4 +1,5 @@
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { I18nService } from './I18nService';
 import { i18nConfig } from './i18n.config';
@@ -10,8 +11,7 @@ describe('I18nService', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [I18nService],
+      providers: [provideHttpClient(), provideHttpClientTesting(), I18nService],
     });
     service = TestBed.inject(I18nService);
     httpMock = TestBed.inject(HttpTestingController);
