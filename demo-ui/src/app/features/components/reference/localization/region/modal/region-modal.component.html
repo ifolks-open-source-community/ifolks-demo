@@ -16,7 +16,7 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'regionCountryCode' | i18n }}</mat-label>
-<mat-select placeholder="{{ 'regionCountryCode' | i18n }}" formControlName="countryCode" >
+<mat-select formControlName="countryCode">
 <mat-option [value]="null"></mat-option>
 @for (option of countryCodeOptions; track option.key) {
   <mat-option [value]="option.key">{{option.label}}</mat-option>
@@ -28,14 +28,14 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'regionCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'regionCode' | i18n }}" formControlName="code"/>
+<input matInput formControlName="code"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'regionLabel' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'regionLabel' | i18n }}" formControlName="label"/>
+<input matInput formControlName="label"/>
 </mat-form-field>
 </p>
 

@@ -16,14 +16,14 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'stupidCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'stupidCode' | i18n }}" formControlName="code"/>
+<input matInput formControlName="code"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always" class="autocomplete">
 <mat-label>{{ 'stupidFoolCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'stupidFoolCode' | i18n }}" formControlName="foolCode" [matAutocomplete]="foolCodeAutoComplete"/>
+<input matInput formControlName="foolCode" [matAutocomplete]="foolCodeAutoComplete"/>
 <mat-autocomplete #foolCodeAutoComplete="matAutocomplete">
 @for (option of foolCodeOptions | async; track option.key) {
   <mat-option [value]="option.key">{{option.label}}</mat-option>

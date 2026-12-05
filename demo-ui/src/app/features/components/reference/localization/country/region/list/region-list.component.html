@@ -14,11 +14,11 @@
 <form [formGroup]="filter">
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'regionCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'regionCode' | i18n }}" formControlName="code"/>
+<input matInput formControlName="code"/>
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'regionLabel' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'regionLabel' | i18n }}" formControlName="label"/>
+<input matInput formControlName="label"/>
 </mat-form-field>
 </form>
 <mat-table [dataSource]="dataSource" matSort>

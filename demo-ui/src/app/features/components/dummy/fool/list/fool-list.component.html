@@ -12,15 +12,15 @@
 <form [formGroup]="filter">
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'foolCode' | i18n }}" formControlName="code"/>
+<input matInput formControlName="code"/>
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolLabel' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'foolLabel' | i18n }}" formControlName="label"/>
+<input matInput formControlName="label"/>
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolStatus' | i18n }}</mat-label>
-<mat-select placeholder="{{ 'foolStatus' | i18n }}" formControlName="status">
+<mat-select formControlName="status">
 <mat-option [value]="null"></mat-option>
 @for (option of statusOptions; track option) {
   <mat-option [value]="option">{{ 'FoolStatus.' + option | i18n }}</mat-option>
@@ -29,11 +29,11 @@
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolDescription' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'foolDescription' | i18n }}" formControlName="description"/>
+<input matInput formControlName="description"/>
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolBooleanField' | i18n }}</mat-label>
-<mat-select placeholder="{{ 'foolBooleanField' | i18n }}" formControlName="booleanField" >
+<mat-select formControlName="booleanField">
 <mat-option [value]=""></mat-option>
 <mat-option [value]="true">{{ 'trueLabel' | i18n }}</mat-option>
 <mat-option [value]="false">{{ 'falseLabel' | i18n }}</mat-option>

@@ -16,21 +16,21 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolCode' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'foolCode' | i18n }}" formControlName="code"/>
+<input matInput formControlName="code"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolLabel' | i18n }}</mat-label>
-<input matInput placeholder="{{ 'foolLabel' | i18n }}" formControlName="label"/>
+<input matInput formControlName="label"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolStatus' | i18n }}</mat-label>
-<mat-select placeholder="{{ 'foolStatus' | i18n }}" formControlName="status">
+<mat-select formControlName="status">
 <mat-option [value]="null"></mat-option>
 @for (option of statusOptions; track option) {
   <mat-option [value]="option">{{ 'FoolStatus.' + option | i18n }}</mat-option>
@@ -42,21 +42,21 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolDescription' | i18n }}</mat-label>
-<textarea matInput placeholder="{{ 'foolDescription' | i18n }}" formControlName="description" cdkTextareaAutosize></textarea>
+<textarea matInput formControlName="description" cdkTextareaAutosize></textarea>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolLongField' | i18n }}</mat-label>
-<input type="number" matInput placeholder="{{ 'foolLongField' | i18n }}" formControlName="longField"/>
+<input type="number" matInput formControlName="longField"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolBooleanField' | i18n }}</mat-label>
-<mat-select placeholder="{{ 'foolBooleanField' | i18n }}" formControlName="booleanField">
+<mat-select formControlName="booleanField">
 <mat-option [value]=""></mat-option>
 <mat-option [value]="true">{{ 'trueLabel' | i18n }}</mat-option>
 <mat-option [value]="false">{{ 'falseLabel' | i18n }}</mat-option>
@@ -67,14 +67,14 @@
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolDoubleField' | i18n }}</mat-label>
-<input matInput type="decimal" placeholder="{{ 'foolDoubleField' | i18n }}" formControlName="doubleField"/>
+<input matInput type="decimal" formControlName="doubleField"/>
 </mat-form-field>
 </p>
 
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'foolDecimalField' | i18n }}</mat-label>
-<input matInput type="decimal" placeholder="{{ 'foolDecimalField' | i18n }}" formControlName="decimalField"/>
+<input matInput type="decimal" formControlName="decimalField"/>
 </mat-form-field>
 </p>
 
