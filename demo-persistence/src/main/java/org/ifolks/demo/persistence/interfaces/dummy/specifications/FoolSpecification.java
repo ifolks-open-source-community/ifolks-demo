@@ -20,7 +20,6 @@ import org.ifolks.demo.model.dummy.Stupid;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addBetweenRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addBooleanRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsIfNotNullRestriction;
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.getStringStartsWithRestriction;
 
@@ -50,16 +49,6 @@ public class FoolSpecification {
 			addBooleanRestriction(cb, predicates, root.get(Fool_.booleanField), filter.getBooleanField());
 			addBetweenRestriction(cb, predicates, root.get(Fool_.dateField), filter.getDateFieldMinValue(), filter.getDateFieldMaxValue());
 			addBetweenRestriction(cb, predicates, root.get(Fool_.datetimeField), filter.getDatetimeFieldMinValue(), filter.getDatetimeFieldMaxValue());
-			return cb.and(predicates.toArray(new Predicate[0]));
-		};
-	}
-
-	public static Specification<Fool> filterByKeySpec(String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-
-			addEqualsRestriction(cb, predicates, root.get(Fool_.code), code);
-
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

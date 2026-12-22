@@ -20,7 +20,6 @@ import org.ifolks.demo.model.organizations.OrganizationDescription_;
 import org.ifolks.demo.model.organizations.Organization_;
 
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsIfNotNullRestriction;
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.getStringStartsWithRestriction;
 
@@ -53,16 +52,6 @@ public class OrganizationSpecification {
 			addStringStartsWithRestriction(cb, predicates, root.get(Organization_.code), filter.getCode());
 			addEqualsIfNotNullRestriction(cb, predicates, root.get(Organization_.role), filter.getRole());
 			addStringStartsWithRestriction(cb, predicates, organizationDescription.get(OrganizationDescription_.description), filter.getDescription());
-			return cb.and(predicates.toArray(new Predicate[0]));
-		};
-	}
-
-	public static Specification<Organization> filterByKeySpec(String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-
-			addEqualsRestriction(cb, predicates, root.get(Organization_.code), code);
-
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

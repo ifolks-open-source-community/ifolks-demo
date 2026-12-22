@@ -18,7 +18,6 @@ import org.ifolks.demo.model.dummy.Fool_;
 import org.ifolks.demo.model.dummy.Stupid;
 import org.ifolks.demo.model.dummy.Stupid_;
 
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 
 /**
@@ -42,16 +41,6 @@ public class StupidSpecification {
 
 			addStringStartsWithRestriction(cb, predicates, root.get(Stupid_.code), filter.getCode());
 			addStringStartsWithRestriction(cb, predicates, fool.get(Fool_.code), filter.getFoolCode());
-			return cb.and(predicates.toArray(new Predicate[0]));
-		};
-	}
-
-	public static Specification<Stupid> filterByKeySpec(String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-
-			addEqualsRestriction(cb, predicates, root.get(Stupid_.code), code);
-
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

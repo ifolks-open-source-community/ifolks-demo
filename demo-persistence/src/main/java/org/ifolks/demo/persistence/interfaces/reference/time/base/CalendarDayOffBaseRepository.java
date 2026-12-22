@@ -4,10 +4,15 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import org.ifolks.demo.api.model.reference.time.filters.CalendarDayOffFilter;
 import org.ifolks.demo.api.model.reference.time.sortings.CalendarDayOffSorting;
@@ -21,13 +26,22 @@ import org.ifolks.demo.persistence.interfaces.reference.time.specifications.Cale
  */
 public interface CalendarDayOffBaseRepository extends JpaRepository<CalendarDayOff, Integer>, JpaSpecificationExecutor<CalendarDayOff> {
 
-	default List<CalendarDayOff> loadAll() {
-		return findAll(CalendarDayOffSpecification.filterBy(new CalendarDayOffFilter()));
-	}
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT e FROM CalendarDayOff e WHERE e.id = :id")
+	Optional<CalendarDayOff> findByIdForUpdate(@Param("id") Integer id);
+
+	@Query("SELECT e FROM CalendarDayOff e")
+	List<CalendarDayOff> loadAll();
+
+	@Query("SELECT e FROM CalendarDayOff e LEFT JOIN FETCH e.calendar calendar WHERE calendar.id = :calendarId")
+	List<CalendarDayOff> loadListFromCalendar(@Param("calendarId") Integer calendarId);
 
 	default Long count(CalendarDayOffFilter filter) {
 		return count(CalendarDayOffSpecification.filterBy(filter));
 	}
+
+	@Query("SELECT COUNT(e) FROM CalendarDayOff e WHERE e.calendar.id = :calendarId")
+	Long countFromCalendar(@Param("calendarId") Integer calendarId);
 
 	default List<CalendarDayOff> scroll(CalendarDayOffFilter filter, CalendarDayOffSorting sorting, Long firstResult, Long maxResults) {
 		int page = (firstResult == null || maxResults == null || maxResults == 0) ? 0 : (int)(firstResult / maxResults);
@@ -36,12 +50,10 @@ public interface CalendarDayOffBaseRepository extends JpaRepository<CalendarDayO
 		return findAll(CalendarDayOffSpecification.filterBy(filter), pageable).getContent();
 	}
 
-	default boolean exists(String calendarCode, LocalDate dayOffDate) {
-		return findOne(CalendarDayOffSpecification.filterByKeySpec(calendarCode, dayOffDate)).isPresent();
-	}
+	@Query("SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END FROM CalendarDayOff e LEFT JOIN e.calendar calendar WHERE calendar.code = :calendarCode AND e.dayOffDate = :dayOffDate")
+	boolean exists(@Param("calendarCode") String calendarCode, @Param("dayOffDate") LocalDate dayOffDate);
 
-	default Optional<CalendarDayOff> find(String calendarCode, LocalDate dayOffDate) {
-		return findOne(CalendarDayOffSpecification.filterByKeySpec(calendarCode, dayOffDate));
-	}
+	@Query("SELECT e FROM CalendarDayOff e LEFT JOIN FETCH e.calendar calendar WHERE calendar.code = :calendarCode AND e.dayOffDate = :dayOffDate")
+	Optional<CalendarDayOff> find(@Param("calendarCode") String calendarCode, @Param("dayOffDate") LocalDate dayOffDate);
 
 }

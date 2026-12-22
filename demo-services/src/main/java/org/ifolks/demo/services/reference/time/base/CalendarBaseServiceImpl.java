@@ -149,7 +149,7 @@ return this.calendarFullViewMapper.toView(calendar);
 public List<CalendarDayOffBasicView> loadCalendarDayOffList(Integer id) {
 Calendar calendar = calendarRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Calendar.notFound"));
 calendarRightsManager.checkCanAccessCalendarDayOff(calendar);
-List<CalendarDayOff> calendarDayOffList = this.calendarDayOffRepository.findAll(CalendarDayOffSpecification.filterByCalendarSpec(id));
+List<CalendarDayOff> calendarDayOffList = this.calendarDayOffRepository.loadListFromCalendar(id);
 List<CalendarDayOffBasicView> result = new ArrayList<>(calendarDayOffList.size());
 for (CalendarDayOff calendarDayOff:calendarDayOffList){
 result.add(this.calendarDayOffBasicViewMapper.toView(calendarDayOff));
@@ -165,7 +165,7 @@ return result;
 public ScrollView<CalendarDayOffBasicView> scrollCalendarDayOff (Integer calendarId, ScrollForm<CalendarDayOffFilter, CalendarDayOffSorting> form) {
 Calendar calendar = calendarRepository.findById(calendarId).orElseThrow(() -> new ResourceNotFoundException("Calendar.notFound"));
 calendarRightsManager.checkCanAccessCalendarDayOff(calendar);
-Long size = this.calendarDayOffRepository.count(CalendarDayOffSpecification.filterByCalendarSpec(calendarId));
+Long size = this.calendarDayOffRepository.countFromCalendar(calendarId);
 Specification<CalendarDayOff> spec = Specification.where(CalendarDayOffSpecification.filterByCalendarSpec(calendarId)).and(CalendarDayOffSpecification.filterBy(form.filter()));
 Long count = this.calendarDayOffRepository.count(spec);
 Long numberOfPages = count/form.elementsPerPage() + ((count%form.elementsPerPage()) > 0L?1L:0L);

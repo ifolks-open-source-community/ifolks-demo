@@ -20,7 +20,6 @@ import org.ifolks.demo.model.reference.localization.Country_;
 import org.ifolks.demo.model.reference.localization.Region;
 import org.ifolks.demo.model.reference.localization.Region_;
 
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 
 /**
@@ -71,20 +70,6 @@ public class CitySpecification {
 			} else {
 				return cb.equal(region.get(Region_.id), parentId);
 			}
-		};
-	}
-
-	public static Specification<City> filterByKeySpec(String regionCountryCode, String regionCode, String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-			Join<City, Region> region = root.join(City_.region, JoinType.LEFT);
-			Join<Region, Country> regionCountry = region.join(Region_.country, JoinType.LEFT);
-
-			addEqualsRestriction(cb, predicates, regionCountry.get(Country_.code), regionCountryCode);
-			addEqualsRestriction(cb, predicates, region.get(Region_.code), regionCode);
-			addEqualsRestriction(cb, predicates, root.get(City_.code), code);
-
-			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}
 

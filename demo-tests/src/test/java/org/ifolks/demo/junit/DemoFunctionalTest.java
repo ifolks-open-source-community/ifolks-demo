@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 
 import org.ifolks.commons.api.exception.repository.ResourceNotFoundException;
 import org.ifolks.commons.api.model.OrderType;
@@ -15,6 +16,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import org.ifolks.demo.api.interfaces.dummy.FoolService;
 import org.ifolks.demo.api.interfaces.dummy.StupidService;
@@ -51,6 +54,14 @@ import org.ifolks.demo.api.model.reference.time.sortings.CalendarDayOffSorting;
 import org.ifolks.demo.api.model.reference.time.views.basic.CalendarDayOffBasicView;
 import org.ifolks.demo.api.model.reference.time.views.full.CalendarDayOffFullView;
 import org.ifolks.demo.api.model.reference.time.views.full.CalendarFullView;
+import org.ifolks.demo.model.reference.localization.City;
+import org.ifolks.demo.model.reference.localization.Country;
+import org.ifolks.demo.model.reference.localization.Region;
+import org.ifolks.demo.model.reference.time.CalendarDayOff;
+import org.ifolks.demo.persistence.interfaces.reference.localization.CityRepository;
+import org.ifolks.demo.persistence.interfaces.reference.localization.CountryRepository;
+import org.ifolks.demo.persistence.interfaces.reference.localization.RegionRepository;
+import org.ifolks.demo.persistence.interfaces.reference.time.CalendarDayOffRepository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -85,6 +96,21 @@ public class DemoFunctionalTest {
 
 	@Autowired
 	private StupidService stupidService;
+
+	@Autowired
+	private CountryRepository countryRepository;
+
+	@Autowired
+	private RegionRepository regionRepository;
+
+	@Autowired
+	private CityRepository cityRepository;
+
+	@Autowired
+	private CalendarDayOffRepository calendarDayOffRepository;
+
+	@Autowired
+	private PlatformTransactionManager transactionManager;
 
 	@BeforeEach
 	public void setUp() {
@@ -280,5 +306,51 @@ public class DemoFunctionalTest {
 		stupidService.delete(stupidId);
 		foolService.delete(foolId);
 		assertEquals(0, foolService.loadList().size());
+	}
+
+	@Test
+	public void testStaticJpqlRepositoryQueries() {
+		// 1. loadAll preserves LEFT JOIN FETCH graph (accessible outside transaction)
+		List<City> allCities = cityRepository.loadAll();
+		assertEquals(4, allCities.size());
+		assertEquals("FR", allCities.get(0).getRegion().getCountry().getCode());
+
+		// 2. exists (scalar COUNT) and find (LEFT JOIN FETCH) on 3-level composite business key
+		assertTrue(cityRepository.exists("FR", "82", "01004"));
+		assertFalse(cityRepository.exists("FR", "82", "UNKNOWN"));
+		assertFalse(cityRepository.exists("XX", "82", "01004"));
+
+		Optional<City> foundCity = cityRepository.find("FR", "82", "01004");
+		assertTrue(foundCity.isPresent());
+		assertEquals("Ambérieu-en-Bugey", foundCity.get().getLabel());
+		assertEquals("FR", foundCity.get().getRegion().getCountry().getCode());
+		assertTrue(cityRepository.find("FR", "82", "UNKNOWN").isEmpty());
+
+		// 3. loadListFromParent and countFromParent for MANY_TO_ONE
+		Region rhoneAlpes = regionRepository.find("FR", "82").orElseThrow();
+		List<City> regionCities = cityRepository.loadListFromRegion(rhoneAlpes.getId());
+		Long regionCitiesCount = cityRepository.countFromRegion(rhoneAlpes.getId());
+		assertEquals(regionCitiesCount.intValue(), regionCities.size());
+		assertTrue(regionCitiesCount > 0L);
+		assertEquals("FR", regionCities.get(0).getRegion().getCountry().getCode());
+
+		// 4. loadListFromParent and countFromParent for MANY_TO_ONE_COMPONENT
+		CalendarFullView frCalendar = calendarService.find("FR");
+		List<CalendarDayOff> daysOff = calendarDayOffRepository.loadListFromCalendar(frCalendar.id());
+		assertEquals(2, daysOff.size());
+		assertEquals(2L, calendarDayOffRepository.countFromCalendar(frCalendar.id()));
+		assertEquals("FR", daysOff.get(0).getCalendar().getCode());
+
+		// 5. findByIdForUpdate executes PESSIMISTIC_WRITE lock inside a transaction
+		TransactionTemplate transactionTemplate = new TransactionTemplate(transactionManager);
+		CountryFullView france = countryService.find("FR");
+		Country lockedCountry = transactionTemplate.execute(
+				status -> countryRepository.findByIdForUpdate(france.id()).orElseThrow());
+		assertNotNull(lockedCountry);
+		assertEquals("FR", lockedCountry.getCode());
+		Optional<Country> missingCountry = transactionTemplate.execute(
+				status -> countryRepository.findByIdForUpdate((short) -1));
+		assertNotNull(missingCountry);
+		assertTrue(missingCountry.isEmpty());
 	}
 }

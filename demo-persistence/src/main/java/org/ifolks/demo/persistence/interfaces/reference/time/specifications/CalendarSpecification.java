@@ -15,7 +15,6 @@ import org.ifolks.demo.api.model.reference.time.sortings.CalendarSorting;
 import org.ifolks.demo.model.reference.time.Calendar;
 import org.ifolks.demo.model.reference.time.Calendar_;
 
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 
 /**
@@ -32,16 +31,6 @@ public class CalendarSpecification {
 
 			addStringStartsWithRestriction(cb, predicates, root.get(Calendar_.code), filter.getCode());
 			addStringStartsWithRestriction(cb, predicates, root.get(Calendar_.label), filter.getLabel());
-			return cb.and(predicates.toArray(new Predicate[0]));
-		};
-	}
-
-	public static Specification<Calendar> filterByKeySpec(String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-
-			addEqualsRestriction(cb, predicates, root.get(Calendar_.code), code);
-
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

@@ -1,6 +1,5 @@
 package org.ifolks.demo.persistence.interfaces.reference.time.specifications;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,7 +19,6 @@ import org.ifolks.demo.model.reference.time.CalendarDayOff_;
 import org.ifolks.demo.model.reference.time.Calendar_;
 
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addBetweenRestriction;
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 
 /**
@@ -55,18 +53,6 @@ public class CalendarDayOffSpecification {
 			} else {
 				return cb.equal(calendar.get(Calendar_.id), parentId);
 			}
-		};
-	}
-
-	public static Specification<CalendarDayOff> filterByKeySpec(String calendarCode, LocalDate dayOffDate) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-			Join<CalendarDayOff, Calendar> calendar = root.join(CalendarDayOff_.calendar, JoinType.LEFT);
-
-			addEqualsRestriction(cb, predicates, calendar.get(Calendar_.code), calendarCode);
-			addEqualsRestriction(cb, predicates, root.get(CalendarDayOff_.dayOffDate), dayOffDate);
-
-			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}
 

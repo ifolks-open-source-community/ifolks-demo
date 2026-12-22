@@ -3,10 +3,15 @@ package org.ifolks.demo.persistence.interfaces.dummy.base;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import org.ifolks.demo.api.model.dummy.filters.FoolFilter;
 import org.ifolks.demo.api.model.dummy.sortings.FoolSorting;
@@ -20,9 +25,12 @@ import org.ifolks.demo.persistence.interfaces.dummy.specifications.FoolSpecifica
  */
 public interface FoolBaseRepository extends JpaRepository<Fool, String>, JpaSpecificationExecutor<Fool> {
 
-	default List<Fool> loadAll() {
-		return findAll(FoolSpecification.filterBy(new FoolFilter()));
-	}
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT e FROM Fool e WHERE e.id = :id")
+	Optional<Fool> findByIdForUpdate(@Param("id") String id);
+
+	@Query("SELECT e FROM Fool e LEFT JOIN FETCH e.stupid stupid")
+	List<Fool> loadAll();
 
 	default Long count(FoolFilter filter) {
 		return count(FoolSpecification.filterBy(filter));
@@ -35,13 +43,11 @@ public interface FoolBaseRepository extends JpaRepository<Fool, String>, JpaSpec
 		return findAll(FoolSpecification.filterBy(filter), pageable).getContent();
 	}
 
-	default boolean exists(String code) {
-		return findOne(FoolSpecification.filterByKeySpec(code)).isPresent();
-	}
+	@Query("SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END FROM Fool e WHERE e.code = :code")
+	boolean exists(@Param("code") String code);
 
-	default Optional<Fool> find(String code) {
-		return findOne(FoolSpecification.filterByKeySpec(code));
-	}
+	@Query("SELECT e FROM Fool e WHERE e.code = :code")
+	Optional<Fool> find(@Param("code") String code);
 
 	default List<Fool> search(String arg) {
 		return findAll(FoolSpecification.searchSpec(arg), PageRequest.of(0, 20)).getContent();

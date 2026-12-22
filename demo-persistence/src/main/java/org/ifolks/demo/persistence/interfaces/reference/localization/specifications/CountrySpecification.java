@@ -14,7 +14,6 @@ import org.ifolks.demo.api.model.reference.localization.sortings.CountrySorting;
 import org.ifolks.demo.model.reference.localization.Country;
 import org.ifolks.demo.model.reference.localization.Country_;
 
-import static org.ifolks.commons.jpa.JpaCriteriaUtils.addEqualsRestriction;
 import static org.ifolks.commons.jpa.JpaCriteriaUtils.addStringStartsWithRestriction;
 
 /**
@@ -31,16 +30,6 @@ public class CountrySpecification {
 
 			addStringStartsWithRestriction(cb, predicates, root.get(Country_.code), filter.getCode());
 			addStringStartsWithRestriction(cb, predicates, root.get(Country_.label), filter.getLabel());
-			return cb.and(predicates.toArray(new Predicate[0]));
-		};
-	}
-
-	public static Specification<Country> filterByKeySpec(String code) {
-		return (root, query, cb) -> {
-			List<Predicate> predicates = new ArrayList<>();
-
-			addEqualsRestriction(cb, predicates, root.get(Country_.code), code);
-
 			return cb.and(predicates.toArray(new Predicate[0]));
 		};
 	}

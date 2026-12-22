@@ -3,10 +3,15 @@ package org.ifolks.demo.persistence.interfaces.reference.localization.base;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import org.ifolks.demo.api.model.reference.localization.filters.CountryFilter;
 import org.ifolks.demo.api.model.reference.localization.sortings.CountrySorting;
@@ -20,9 +25,12 @@ import org.ifolks.demo.persistence.interfaces.reference.localization.specificati
  */
 public interface CountryBaseRepository extends JpaRepository<Country, Short>, JpaSpecificationExecutor<Country> {
 
-	default List<Country> loadAll() {
-		return findAll(CountrySpecification.filterBy(new CountryFilter()));
-	}
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT e FROM Country e WHERE e.id = :id")
+	Optional<Country> findByIdForUpdate(@Param("id") Short id);
+
+	@Query("SELECT e FROM Country e")
+	List<Country> loadAll();
 
 	default Long count(CountryFilter filter) {
 		return count(CountrySpecification.filterBy(filter));
@@ -35,12 +43,10 @@ public interface CountryBaseRepository extends JpaRepository<Country, Short>, Jp
 		return findAll(CountrySpecification.filterBy(filter), pageable).getContent();
 	}
 
-	default boolean exists(String code) {
-		return findOne(CountrySpecification.filterByKeySpec(code)).isPresent();
-	}
+	@Query("SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END FROM Country e WHERE e.code = :code")
+	boolean exists(@Param("code") String code);
 
-	default Optional<Country> find(String code) {
-		return findOne(CountrySpecification.filterByKeySpec(code));
-	}
+	@Query("SELECT e FROM Country e WHERE e.code = :code")
+	Optional<Country> find(@Param("code") String code);
 
 }

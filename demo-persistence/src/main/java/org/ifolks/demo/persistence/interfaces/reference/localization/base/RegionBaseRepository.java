@@ -3,11 +3,16 @@ package org.ifolks.demo.persistence.interfaces.reference.localization.base;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import org.ifolks.demo.api.model.reference.localization.filters.RegionFilter;
 import org.ifolks.demo.api.model.reference.localization.sortings.RegionSorting;
@@ -21,21 +26,22 @@ import org.ifolks.demo.persistence.interfaces.reference.localization.specificati
  */
 public interface RegionBaseRepository extends JpaRepository<Region, Integer>, JpaSpecificationExecutor<Region> {
 
-	default List<Region> loadAll() {
-		return findAll(RegionSpecification.filterBy(new RegionFilter()));
-	}
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT e FROM Region e WHERE e.id = :id")
+	Optional<Region> findByIdForUpdate(@Param("id") Integer id);
 
-	default List<Region> loadListFromCountry(Short countryId) {
-		return findAll(RegionSpecification.filterByCountrySpec(countryId));
-	}
+	@Query("SELECT e FROM Region e LEFT JOIN FETCH e.country country")
+	List<Region> loadAll();
+
+	@Query("SELECT e FROM Region e LEFT JOIN FETCH e.country country WHERE country.id = :countryId")
+	List<Region> loadListFromCountry(@Param("countryId") Short countryId);
 
 	default Long count(RegionFilter filter) {
 		return count(RegionSpecification.filterBy(filter));
 	}
 
-	default Long countFromCountry(Short countryId) {
-		return count(RegionSpecification.filterByCountrySpec(countryId));
-	}
+	@Query("SELECT COUNT(e) FROM Region e WHERE e.country.id = :countryId")
+	Long countFromCountry(@Param("countryId") Short countryId);
 
 	default Long countFromCountry(Short countryId, RegionFilter filter) {
 		Specification<Region> spec = Specification.where(RegionSpecification.filterByCountrySpec(countryId))
@@ -59,12 +65,10 @@ public interface RegionBaseRepository extends JpaRepository<Region, Integer>, Jp
 		return findAll(spec, pageable).getContent();
 	}
 
-	default boolean exists(String countryCode, String code) {
-		return findOne(RegionSpecification.filterByKeySpec(countryCode, code)).isPresent();
-	}
+	@Query("SELECT CASE WHEN COUNT(e) > 0 THEN true ELSE false END FROM Region e LEFT JOIN e.country country WHERE country.code = :countryCode AND e.code = :code")
+	boolean exists(@Param("countryCode") String countryCode, @Param("code") String code);
 
-	default Optional<Region> find(String countryCode, String code) {
-		return findOne(RegionSpecification.filterByKeySpec(countryCode, code));
-	}
+	@Query("SELECT e FROM Region e LEFT JOIN FETCH e.country country WHERE country.code = :countryCode AND e.code = :code")
+	Optional<Region> find(@Param("countryCode") String countryCode, @Param("code") String code);
 
 }
