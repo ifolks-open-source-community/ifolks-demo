@@ -24,6 +24,14 @@
 </mat-select>
 </mat-form-field>
 <mat-form-field appearance="outline" floatLabel="always">
+<mat-label>{{ 'organizationCreationDate' | i18n }} {{ 'minValue' | i18n }}</mat-label>
+<input matInput placeholder="yyyy-MM-ddTHH:mm:ssZ" formControlName="creationDateMinValue"/>
+</mat-form-field>
+<mat-form-field appearance="outline" floatLabel="always">
+<mat-label>{{ 'organizationCreationDate' | i18n }} {{ 'maxValue' | i18n }}</mat-label>
+<input matInput placeholder="yyyy-MM-ddTHH:mm:ssZ" formControlName="creationDateMaxValue"/>
+</mat-form-field>
+<mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'organizationDescription' | i18n }}</mat-label>
 <input matInput formControlName="description"/>
 </mat-form-field>
@@ -36,6 +44,10 @@
 <ng-container matColumnDef="role">
 <mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">{{ 'organizationRole' | i18n }}</mat-header-cell>
 <mat-cell *matCellDef="let element"> {{element.role ? ('OrganizationRole.' + element.role | i18n) : ''}} </mat-cell>
+</ng-container>
+<ng-container matColumnDef="creationDate">
+<mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">{{ 'organizationCreationDate' | i18n }}</mat-header-cell>
+<mat-cell *matCellDef="let element"> {{element.creationDate| date:'yyyy-MM-ddTHH:mm:ssZ':'GMT'}} </mat-cell>
 </ng-container>
 <ng-container matColumnDef="description">
 <mat-header-cell *matHeaderCellDef mat-sort-header class="table-header">{{ 'organizationDescription' | i18n }}</mat-header-cell>

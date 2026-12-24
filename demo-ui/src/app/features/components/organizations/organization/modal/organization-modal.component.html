@@ -32,6 +32,13 @@
 </mat-form-field>
 </p>
 
+@if (view.id != null) {
+<div class="readonly-field">
+  <span class="readonly-label">{{ 'organizationCreationDate' | i18n }}</span>
+  <span class="readonly-value">{{ view.creationDate | date:'yyyy-MM-ddTHH:mm:ssZ':'GMT' }}</span>
+</div>
+
+}
 <p>
 <mat-form-field appearance="outline" floatLabel="always">
 <mat-label>{{ 'organizationDescription' | i18n }}</mat-label>

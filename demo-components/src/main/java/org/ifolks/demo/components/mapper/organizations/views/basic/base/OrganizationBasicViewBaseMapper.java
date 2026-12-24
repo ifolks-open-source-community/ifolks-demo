@@ -1,5 +1,7 @@
 package org.ifolks.demo.components.mapper.organizations.views.basic.base;
 
+import java.time.OffsetDateTime;
+
 import org.springframework.beans.factory.annotation.Autowired;
 
 import org.ifolks.demo.api.model.organizations.enums.OrganizationRole;
@@ -32,6 +34,7 @@ boolean selected = false;
 boolean canDelete = organizationRightsManager.canDelete(organization) && organizationStateManager.canDelete(organization);
 String code = organization.getCode();
 OrganizationRole role = organization.getRole();
+OffsetDateTime creationDate = organization.getCreationDate();
 String description = organization.getOrganizationDescription() != null ? organization.getOrganizationDescription().getDescription() : null;
 
 return new OrganizationBasicView (
@@ -40,6 +43,7 @@ selected,
 canDelete,
 code,
 role,
+creationDate,
 description);
 }
 

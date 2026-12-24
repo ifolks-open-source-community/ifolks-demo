@@ -9,6 +9,7 @@ export class OrganizationFullView {
   form: OrganizationForm = new OrganizationForm();
   canUpdate: boolean;
   canDelete: boolean;
+  creationDate: Date;
 
   /* Specific Code Start */
   /* Specific Code End */

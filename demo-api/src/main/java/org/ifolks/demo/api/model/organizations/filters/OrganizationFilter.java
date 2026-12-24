@@ -1,6 +1,7 @@
 package org.ifolks.demo.api.model.organizations.filters;
 
 import java.io.Serializable;
+import java.time.OffsetDateTime;
 
 import org.ifolks.demo.api.model.organizations.enums.OrganizationRole;
 
@@ -19,6 +20,8 @@ private static final long serialVersionUID = 1L;
  */
 private String code;
 private OrganizationRole role;
+private OffsetDateTime creationDateMinValue;
+private OffsetDateTime creationDateMaxValue;
 private String description;
 
 /*
@@ -35,6 +38,18 @@ return this.role;
 }
 public void setRole(OrganizationRole role) {
 this.role = role;
+}
+public OffsetDateTime getCreationDateMinValue() {
+return this.creationDateMinValue;
+}
+public void setCreationDateMinValue(OffsetDateTime creationDateMinValue) {
+this.creationDateMinValue = creationDateMinValue;
+}
+public OffsetDateTime getCreationDateMaxValue() {
+return this.creationDateMaxValue;
+}
+public void setCreationDateMaxValue(OffsetDateTime creationDateMaxValue) {
+this.creationDateMaxValue = creationDateMaxValue;
 }
 public String getDescription() {
 return this.description;

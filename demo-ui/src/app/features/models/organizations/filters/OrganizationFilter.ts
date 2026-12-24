@@ -6,6 +6,8 @@
 export class OrganizationFilter {
   code: string;
   role: string;
+  creationDateMinValue: Date;
+  creationDateMaxValue: Date;
   description: string;
 
   /* Specific Code Start */

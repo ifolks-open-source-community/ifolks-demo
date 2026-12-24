@@ -26,6 +26,7 @@
   "organizationDetails": "Organisation",
   "organizationCode": "Code",
   "organizationRole": "Rôle de l'organisation",
+  "organizationCreationDate": "Date de création",
   "organizationDescription": "Description",
   "organizationDescriptionList": "",
   "organizationDescriptionDetails": "",

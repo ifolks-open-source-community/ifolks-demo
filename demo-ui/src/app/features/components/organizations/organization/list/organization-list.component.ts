@@ -41,7 +41,7 @@ export class OrganizationListComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
   @ViewChild(MatSort) sort: MatSort;
   pageSizeOptions: number[] = [10, 20, 50, 100];
-  displayedColumns: string[] = ['code', 'role', 'description', 'Actions'];
+  displayedColumns: string[] = ['code', 'role', 'creationDate', 'description', 'Actions'];
   filter: FormGroup;
   readonly roleOptions = ORGANIZATION_ROLE_OPTIONS;
   private refreshSubscription: Subscription;
@@ -57,6 +57,8 @@ export class OrganizationListComponent implements OnInit, AfterViewInit {
     this.filter = this.formBuilder.group({
       code: [null],
       role: [null],
+      creationDateMinValue: [null],
+      creationDateMaxValue: [null],
       description: [null],
     });
     this.reset();
@@ -78,6 +80,9 @@ export class OrganizationListComponent implements OnInit, AfterViewInit {
         case 'role':
           this.scrollForm.sorting.roleOrderType = StringUtils.emptyToNull(this.sort.direction.toUpperCase());
           break;
+        case 'creationDate':
+          this.scrollForm.sorting.creationDateOrderType = StringUtils.emptyToNull(this.sort.direction.toUpperCase());
+          break;
         case 'description':
           this.scrollForm.sorting.descriptionOrderType = StringUtils.emptyToNull(this.sort.direction.toUpperCase());
           break;
@@ -91,6 +96,14 @@ export class OrganizationListComponent implements OnInit, AfterViewInit {
     });
     this.filter.controls['role'].valueChanges.subscribe((value) => {
       this.scrollForm.filter.role = value;
+      this.refresh();
+    });
+    this.filter.controls['creationDateMinValue'].valueChanges.subscribe((value) => {
+      this.scrollForm.filter.creationDateMinValue = value;
+      this.refresh();
+    });
+    this.filter.controls['creationDateMaxValue'].valueChanges.subscribe((value) => {
+      this.scrollForm.filter.creationDateMaxValue = value;
       this.refresh();
     });
     this.filter.controls['description'].valueChanges.subscribe((value) => {
@@ -118,6 +131,8 @@ export class OrganizationListComponent implements OnInit, AfterViewInit {
       {
         code: null,
         role: null,
+        creationDateMinValue: null,
+        creationDateMaxValue: null,
         description: null,
       },
       { emitEvent: false },

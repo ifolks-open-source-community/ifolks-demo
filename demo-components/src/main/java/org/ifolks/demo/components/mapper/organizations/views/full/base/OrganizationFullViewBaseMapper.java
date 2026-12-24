@@ -1,5 +1,7 @@
 package org.ifolks.demo.components.mapper.organizations.views.full.base;
 
+import java.time.OffsetDateTime;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -35,7 +37,8 @@ Integer id = organization.getId();
 OrganizationForm form = formMapper.toForm(organization);
 boolean canUpdate = organizationRightsManager.canUpdate(organization) && organizationStateManager.canUpdate(organization);
 boolean canDelete = organizationRightsManager.canDelete(organization) && organizationStateManager.canDelete(organization);
-return new OrganizationFullView(id, canUpdate, canDelete, form);
+OffsetDateTime creationDate = organization.getCreationDate();
+return new OrganizationFullView(id, canUpdate, canDelete, form, creationDate);
 }
 
 }

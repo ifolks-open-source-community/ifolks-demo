@@ -19,6 +19,7 @@ private static final long serialVersionUID = 1L;
  */
 private OrderType codeOrderType;
 private OrderType roleOrderType;
+private OrderType creationDateOrderType;
 private OrderType descriptionOrderType;
 
 /*
@@ -38,6 +39,14 @@ return this.roleOrderType;
 
 public void setRoleOrderType(OrderType roleOrderType) {
 this.roleOrderType = roleOrderType;
+}
+
+public OrderType getCreationDateOrderType() {
+return this.creationDateOrderType;
+}
+
+public void setCreationDateOrderType(OrderType creationDateOrderType) {
+this.creationDateOrderType = creationDateOrderType;
 }
 
 public OrderType getDescriptionOrderType() {

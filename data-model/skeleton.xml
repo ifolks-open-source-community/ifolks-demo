@@ -114,6 +114,9 @@
 						<column name="ROLE" dataType="ENUM" enumName="OrganizationRole" nullable="false"
 							editable="true" rendering="Organization Role">
 						</column>
+						<column name="CREATION_DATE" dataType="DATETIME" nullable="false"
+							editable="false" rendering="Creation date">
+						</column>
 						<column name="ORGANIZATION_DESCRIPTION_ID" dataType="LONG"
 							nullable="false" editable="true" rendering="Code"
 							referenceTableName="ORGANIZATION_DESCRIPTION"

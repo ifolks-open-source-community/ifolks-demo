@@ -9,6 +9,7 @@ export class OrganizationBasicView {
   canDelete: boolean;
   code: string;
   role: string;
+  creationDate: Date;
   description: string;
 
   /* Specific Code Start */

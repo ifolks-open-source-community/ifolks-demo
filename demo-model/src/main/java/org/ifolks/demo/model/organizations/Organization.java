@@ -1,5 +1,7 @@
 package org.ifolks.demo.model.organizations;
 
+import java.time.OffsetDateTime;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -28,11 +30,11 @@ import org.ifolks.demo.api.model.organizations.enums.OrganizationRole;
 @Table(name="ORGANIZATION"
 , uniqueConstraints = {
 @UniqueConstraint(name = "UC_ORGANIZATION", columnNames = {"CODE"})
-, @UniqueConstraint(name = "UC_ORGANIZATION_C2", columnNames = {"ORGANIZATION_DESCRIPTION_ID"})
+, @UniqueConstraint(name = "UC_ORGANIZATION_C3", columnNames = {"ORGANIZATION_DESCRIPTION_ID"})
 }
 , indexes = {
 @Index(name = "IDX_ORGANIZATION_UC", columnList = "CODE")
-, @Index(name = "IDX_ORGANIZATION_C2", columnList = "ORGANIZATION_DESCRIPTION_ID")
+, @Index(name = "IDX_ORGANIZATION_C3", columnList = "ORGANIZATION_DESCRIPTION_ID")
 })
 public class Organization implements java.io.Serializable {
 
@@ -59,6 +61,9 @@ private String code;
 @Enumerated(EnumType.STRING)
 @Column(name = "ROLE", length = 32, nullable = false)
 private OrganizationRole role;
+
+@Column(name = "CREATION_DATE", nullable = false)
+private OffsetDateTime creationDate;
 
 @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 @JoinColumn(name = "ORGANIZATION_DESCRIPTION_ID", nullable = false)
@@ -93,6 +98,14 @@ return this.role;
 
 public void setRole(OrganizationRole role) {
 this.role = role;
+}
+
+public OffsetDateTime getCreationDate() {
+return this.creationDate;
+}
+
+public void setCreationDate(OffsetDateTime creationDate) {
+this.creationDate = creationDate;
 }
 
 public OrganizationDescription getOrganizationDescription() {

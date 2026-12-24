@@ -1,5 +1,7 @@
 package org.ifolks.demo.api.model.organizations.views.basic;
 
+import java.time.OffsetDateTime;
+
 import org.ifolks.demo.api.model.organizations.enums.OrganizationRole;
 
 /**
@@ -15,6 +17,7 @@ boolean selected,
 boolean canDelete,
 String code,
 OrganizationRole role,
+OffsetDateTime creationDate,
 String description
 
 ) {

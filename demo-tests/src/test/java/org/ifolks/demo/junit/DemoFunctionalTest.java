@@ -189,11 +189,12 @@ public class DemoFunctionalTest {
 		List<SelectItem> matches = organizationService.searchOptions("ACME");
 		assertEquals(3, matches.size());
 
-		// Verify embedded OneToOne component (OrganizationDescription) populated from CSV
+		// Verify embedded OneToOne component (OrganizationDescription) and read-only CREATION_DATE populated from CSV
 		OrganizationFullView acme = organizationService.find("ACME");
 		assertNotNull(acme);
 		assertEquals(OrganizationRole.HEADQUARTERS, acme.form().role());
 		assertEquals("ACME Corp HQ", acme.form().description());
+		assertNotNull(acme.creationDate(), "Non-editable creationDate must be populated by OrganizationProcessor and exposed on FullView");
 
 		// Verify non-embedded OneToOne component lifecycle (OrganizationCertification)
 		organizationService.saveOrganizationCertification(acme.id(), new OrganizationCertificationForm(true));
@@ -209,16 +210,20 @@ public class DemoFunctionalTest {
 		cert = organizationService.loadOrganizationCertification(acme.id());
 		assertNull(cert);
 
-		// Create, update, delete Organization with embedded description
+		// Create, update, delete Organization with embedded description and immutable creationDate
 		Integer newOrgId = organizationService.save(
 				new OrganizationForm("IFOLKS", OrganizationRole.HEADQUARTERS, "iFolks Open Source"));
 		OrganizationFullView ifolks = organizationService.load(newOrgId);
 		assertEquals("iFolks Open Source", ifolks.form().description());
+		OffsetDateTime createdAt = ifolks.creationDate();
+		assertNotNull(createdAt);
 
 		organizationService.update(newOrgId,
 				new OrganizationForm("IFOLKS", OrganizationRole.SUBSIDIARY, "iFolks Updated"));
-		assertEquals("iFolks Updated", organizationService.load(newOrgId).form().description());
-		assertEquals(OrganizationRole.SUBSIDIARY, organizationService.load(newOrgId).form().role());
+		OrganizationFullView updatedIfolks = organizationService.load(newOrgId);
+		assertEquals("iFolks Updated", updatedIfolks.form().description());
+		assertEquals(OrganizationRole.SUBSIDIARY, updatedIfolks.form().role());
+		assertEquals(createdAt, updatedIfolks.creationDate(), "Non-editable creationDate must remain immutable across updates");
 
 		organizationService.delete(newOrgId);
 		assertEquals(3, organizationService.loadList().size());
