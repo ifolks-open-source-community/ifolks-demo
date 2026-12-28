@@ -1,12 +1,12 @@
 # Persistence configuration for the local profile
-
-# DB
-db:
-  driverClassName: org.postgresql.Driver
-  url: "jdbc:postgresql://localhost:5432/demo"
-  userName: "postgres"
-  password: "postgres"
-  maximumPoolSize: 10
-  minimumIdle: 5
-  idleTimeout: 300000
-  connectionTimeout: 20000
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: "jdbc:postgresql://localhost:5432/demo"
+    username: "postgres"
+    password: "postgres"
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000

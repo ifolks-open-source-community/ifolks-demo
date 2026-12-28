@@ -8,3 +8,14 @@ accessLog:
   traceResponseBody: true
   traceSentBody: true
   traceReceivedBody: true
+
+# In-memory HSQLDB & JPA test schema settings
+spring:
+  datasource:
+    driver-class-name: org.hsqldb.jdbcDriver
+    url: "jdbc:hsqldb:mem:demo"
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
